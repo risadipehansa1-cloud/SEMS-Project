@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEMS - Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 0;
+        }
+        .container {
+            width: 100%;
+            height: 100vh;
+            background: #ffffff;
+            border: 1px solid #e3e6f0;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        .header {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        .hamburger {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            z-index: 1001;
+        }
+        .hamburger span {
+            display: block;
+            width: 100%;
+            height: 3px;
+            background: #ffffff;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(8px, 8px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(7px, -7px); }
+        .header h1 { font-size: 20px; font-weight: 600; color: #ffffff; }
+        .side-menu {
+            position: fixed;
+            top: 0;
+            left: -280px;
+            width: 280px;
+            height: 100%;
+            background: #ffffff;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            transition: left 0.3s ease;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        .side-menu.open { left: 0; }
+        .menu-header {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            padding: 30px 20px;
+            color: #ffffff;
+        }
+        .menu-header h2 { font-size: 22px; font-weight: 600; margin-bottom: 5px; }
+        .menu-header p { font-size: 13px; opacity: 0.9; }
+        .menu-list { padding: 20px 0; }
+        .menu-item {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+        .menu-item:hover { background: #f8f8f8; border-left-color: #8b5cf6; }
+        .menu-item.active { background: #f0e7ff; border-left-color: #8b5cf6; }
+        .menu-icon { font-size: 20px; width: 25px; text-align: center; }
+        .menu-text { font-size: 15px; font-weight: 500; color: #333333; }
+        .menu-divider { height: 1px; background: #e0e0e0; margin: 10px 20px; }
+        .overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+        .overlay.active { opacity: 1; visibility: visible; }
+        .content {
+            padding: 50px 30px 30px;
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .content-wrapper { width: 100%; max-width: 600px; }
+        .section-title { font-size: 18px; color: #333333; margin-bottom: 40px; font-weight: 500; text-align: center; }
+        .budgets-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 50px;
+            justify-items: center;
+        }
+        .budget-circle {
+            width: 100px; height: 100px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .budget-circle:hover { transform: scale(1.08); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+        .budget-icon { font-size: 36px; margin-bottom: 8px; }
+        .budget-label { font-size: 14px; font-weight: 600; color: #333333; }
+        .food      { background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%); }
+        .transport { background: linear-gradient(135deg, #ffa726 0%, #fb8c00 100%); }
+        .health    { background: linear-gradient(135deg, #9575cd 0%, #7e57c2 100%); }
+        .bills     { background: linear-gradient(135deg, #42a5f5 0%, #1e88e5 100%); }
+        .shopping  { background: linear-gradient(135deg, #66bb6a 0%, #43a047 100%); }
+        .others    { background: linear-gradient(135deg, #a8e6cf 0%, #81d4a4 100%); }
+        .usage-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 40px 35px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .usage-title { font-size: 17px; color: #666666; margin-bottom: 25px; font-weight: 500; }
+        .percentage { font-size: 56px; font-weight: 700; color: #8b5cf6; margin-bottom: 20px; }
+        .progress-bar {
+            width: 100%; max-width: 350px;
+            height: 12px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 0 auto;
+        }
+        .progress-fill {
+            width: 32%; height: 100%;
+            background: linear-gradient(90deg, #8b5cf6 0%, #7c3aed 100%);
+            border-radius: 10px;
+        }
+        .bottom-nav {
+            background: #ffffff;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #e3e6f0;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+        }
+        .nav-left { display: flex; gap: 40px; align-items: center; }
+        .nav-item {
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 24px;
+        }
+        .nav-item:hover { background: #f5f5f5; transform: translateY(-2px); }
+        .nav-item.active {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4);
+        }
+        .next-btn {
+            padding: 12px 32px;
+            background: linear-gradient(135deg, #5b9fd8 0%, #4a8bc2 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(91, 159, 216, 0.3);
+        }
+        .next-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(91, 159, 216, 0.4); }
+        .next-btn:active { transform: translateY(0); }
+        @media (max-width: 400px) { .container { width: 100%; max-width: 360px; } }
+    </style>
+</head>
+<body>
+    <div class="overlay" id="overlay" onclick="closeMenu()"></div>
+
+    <div class="side-menu" id="sideMenu">
+        <div class="menu-header">
+            <h2>SEMS</h2>
+            <p>Smart Expense Management</p>
+        </div>
+        <div class="menu-list">
+            <div class="menu-item active" onclick="navigateTo('dashboard')">
+                <div class="menu-icon">🏠</div>
+                <div class="menu-text">Dashboard</div>
+            </div>
+            <div class="menu-item" onclick="navigateTo('prediction')">
+                <div class="menu-icon">📊</div>
+                <div class="menu-text">Prediction Insights</div>
+            </div>
+            <div class="menu-item" onclick="navigateTo('alerts')">
+                <div class="menu-icon">⚠️</div>
+                <div class="menu-text">Alerts & Recommendations</div>
+            </div>
+            <div class="menu-item" onclick="navigateTo('community')">
+                <div class="menu-icon">👥</div>
+                <div class="menu-text">Community</div>
+            </div>
+            <div class="menu-divider"></div>
+            <div class="menu-item" onclick="navigateTo('budget')">
+                <div class="menu-icon">💰</div>
+                <div class="menu-text">Budget</div>
+            </div>
+            <div class="menu-item" onclick="navigateTo('spending')">
+                <div class="menu-icon">💸</div>
+                <div class="menu-text">Spending Trends</div>
+            </div>
+            <div class="menu-item" onclick="navigateTo('monthly-summary')">
+                <div class="menu-icon">📈</div>
+                <div class="menu-text">Monthly Summary</div>
+            </div>
+            <div class="menu-item" onclick="navigateTo('transactions')">
+                <div class="menu-icon">📝</div>
+                <div class="menu-text">Transaction History</div>
+            </div>
+            <div class="menu-item" onclick="navigateTo('upload')">
+                <div class="menu-icon">📤</div>
+                <div class="menu-text">Upload Receipt</div>
+            </div>
+            <div class="menu-divider"></div>
+            <div class="menu-item" onclick="navigateTo('profile')">
+                <div class="menu-icon">👤</div>
+                <div class="menu-text">Profile</div>
+            </div>
+            <div class="menu-item" onclick="navigateTo('settings')">
+                <div class="menu-icon">⚙️</div>
+                <div class="menu-text">Settings</div>
+            </div>
+            <div class="menu-divider"></div>
+            <div class="menu-item" onclick="navigateTo('help')">
+                <div class="menu-icon">❓</div>
+                <div class="menu-text">Help & Support</div>
+            </div>
+            <div class="menu-item" onclick="navigateTo('about')">
+                <div class="menu-icon">ℹ️</div>
+                <div class="menu-text">About</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <h1>Dashboard</h1>
+        </div>
+
+        <div class="content">
+            <div class="content-wrapper">
+                <p class="section-title">You have <strong>6</strong> Active Budgets</p>
+                <div class="budgets-container">
+                    <div class="budget-circle food" onclick="selectBudget('food')">
+                        <div class="budget-icon">🍔</div>
+                        <div class="budget-label">Food</div>
+                    </div>
+                    <div class="budget-circle transport" onclick="selectBudget('transport')">
+                        <div class="budget-icon">🚗</div>
+                        <div class="budget-label">Transport</div>
+                    </div>
+                    <div class="budget-circle health" onclick="selectBudget('health')">
+                        <div class="budget-icon">💊</div>
+                        <div class="budget-label">Health</div>
+                    </div>
+                    <div class="budget-circle bills" onclick="selectBudget('bills')">
+                        <div class="budget-icon">📄</div>
+                        <div class="budget-label">Bills</div>
+                    </div>
+                    <div class="budget-circle shopping" onclick="selectBudget('shopping')">
+                        <div class="budget-icon">🛒</div>
+                        <div class="budget-label">Shopping</div>
+                    </div>
+                    <div class="budget-circle others" onclick="selectBudget('others')">
+                        <div class="budget-label">Others</div>
+                    </div>
+                </div>
+                <div class="usage-card">
+                    <p class="usage-title">Monthly Budget Usage</p>
+                    <div class="percentage">{{ usage_percent }}%</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: {{ usage_percent }}%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <div class="nav-left">
+                <div class="nav-item active">🏠</div>
+                <div class="nav-item">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5zm0 2.18l8 4V17c0 4.52-3.13 8.75-8 9.92-4.87-1.17-8-5.4-8-9.92V8.18l8-4z"/>
+                        <circle cx="9" cy="12" r="1.5"/>
+                        <circle cx="15" cy="12" r="1.5"/>
+                        <path d="M12 15.5c-1.66 0-3-1.34-3-3h1.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5H15c0 1.66-1.34 3-3 3z"/>
+                    </svg>
+                </div>
+                <div class="nav-item">➕</div>
+                <div class="nav-item">👤</div>
+            </div>
+            <button class="next-btn" onclick="goToNextPage()">Next</button>
+        </div>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('sideMenu').classList.toggle('open');
+            document.getElementById('overlay').classList.toggle('active');
+            document.getElementById('hamburger').classList.toggle('active');
+        }
+
+        function closeMenu() {
+            document.getElementById('sideMenu').classList.remove('open');
+            document.getElementById('overlay').classList.remove('active');
+            document.getElementById('hamburger').classList.remove('active');
+        }
+
+        function navigateTo(page) {
+            const pageMap = {
+                'dashboard':       'dashboard',
+                'prediction':      'prediction',
+                'alerts':          'alert',
+                'community':       'community',
+                'budget':          'budget',
+                'spending':        'spending',
+                'monthly-summary': 'summary',
+                'transactions':    'transaction_history',
+                'upload':          'bill_upload',
+                'bill-details':    'bill-details',
+                'profile':         'profile',
+                'settings':        'setting',
+                'help':            'help',
+                'about':           'about'
+            };
+            if (pageMap[page]) window.location.href = pageMap[page];
+        }
+
+        function selectBudget(budget) {
+            const budgets = document.querySelectorAll('.budget-circle');
+            budgets.forEach(b => b.style.transform = 'scale(1)');
+            event.target.closest('.budget-circle').style.transform = 'scale(1.15)';
+            setTimeout(() => {
+                event.target.closest('.budget-circle').style.transform = 'scale(1)';
+            }, 200);
+            alert('You selected: ' + budget);
+        }
+
+        function goToNextPage() {
+            window.location.href = 'bill_upload';
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach((item, index) => {
+                item.addEventListener('click', function() {
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    this.classList.add('active');
+                    if (index === 0) window.location.href = 'dashboard';
+                    else if (index === 1) window.location.href = 'transaction_history';
+                    else if (index === 2) window.location.href = 'bill_upload';
+                    else if (index === 3) window.location.href = 'profile';
+                });
+            });
+
+            const container = document.querySelector('.container');
+            container.style.opacity = '0';
+            container.style.transform = 'translateY(20px)';
+            setTimeout(() => {
+                container.style.transition = 'all 0.6s ease';
+                container.style.opacity = '1';
+                container.style.transform = 'translateY(0)';
+            }, 100);
+        });
+    </script>
+</body>
+</html>

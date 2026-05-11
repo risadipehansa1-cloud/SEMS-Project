@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sign Up - SEMS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #f9faff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0;
+    }
+
+    /* MAIN CARD */
+    .signup-card {
+      width: 100%;
+      height: 100vh;
+      background: #f9faff;
+      border-radius: 0;
+      border: 1px solid #e3e6f0;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      padding: 40px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .form-container {
+      width: 360px;
+      max-width: 90%;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 18px;
+      color: #333;
+      margin-bottom: 45px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #dcdfe8;
+      font-size: 14px;
+      outline: none;
+      background: #ffffff;
+    }
+
+    input::placeholder {
+      color: #9aa0b3;
+    }
+
+    input:focus {
+      border-color: #3b82f6;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px;
+      margin-top: 28px;
+      border: none;
+      border-radius: 12px;
+      background: #3b82f6;
+      color: #ffffff;
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      background: #2563eb;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .login-text {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12px;
+      color: #555;
+    }
+
+    .login-text a {
+      color: #3b82f6;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .login-text a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+      .signup-card {
+        padding: 30px 20px;
+      }
+
+      .form-container {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="signup-card">
+    <div class="form-container">
+      <h1>Sign Up</h1>
+
+      <div class="form-group">
+        <input type="text" placeholder="Full Name" id="fullname">
+      </div>
+
+      <div class="form-group">
+        <input type="email" placeholder="Email" id="email">
+      </div>
+
+      <div class="form-group">
+        <input type="password" placeholder="Password" id="password">
+      </div>
+
+      <div class="form-group">
+        <input type="password" placeholder="Confirm Password" id="confirmPassword">
+      </div>
+
+      <button class="btn" onclick="signup()">Sign Up</button>
+
+      <div class="login-text">
+        Already have an account? <a href="login">Login</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function signup() {
+      const fullname = document.getElementById("fullname").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+
+      if (!fullname || !email || !password || !confirmPassword) {
+        alert("Please fill in all fields");
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        alert("Passwords do not match");
+        return;
+      }
+
+      if (password.length < 6) {
+        alert("Password must be at least 6 characters long");
+        return;
+      }
+
+      // Store user data (in a real app, this would go to a server)
+      const userData = {
+        fullName: fullname,
+        email: email,
+        password: password
+      };
+      
+      console.log('User registered:', userData);
+
+      alert("Sign Up successful! Redirecting to Dashboard...");
+      
+      // Redirect to Dashboard immediately after alert
+      setTimeout(() => {
+        window.location.href = "dashboard";
+      }, 100);
+    }
+
+    // Add fade-in animation on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      const card = document.querySelector('.signup-card');
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(20px)';
+      
+      setTimeout(() => {
+        card.style.transition = 'all 0.6s ease';
+        card.style.opacity = '1';
+        card.style.transform = 'translateY(0)';
+      }, 100);
+    });
+  </script>
+
+</body>
+</html>

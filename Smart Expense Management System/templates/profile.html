@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEMS - My Profile</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: linear-gradient(to bottom, #f8f8ff 0%, #f0f0f8 100%);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            padding: 50px 60px;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 35px;
+        }
+
+        .back-btn {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.5);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #333;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.8);
+            transform: translateX(-3px);
+        }
+
+        .header-title {
+            font-size: 32px;
+            font-weight: 600;
+            color: #333333;
+        }
+
+        .settings-btn {
+            width: 50px;
+            height: 50px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            color: #333;
+            transition: all 0.3s ease;
+        }
+
+        .settings-btn:hover {
+            transform: rotate(90deg);
+        }
+
+        .profile-card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 40px;
+            margin-bottom: 35px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            flex-shrink: 0;
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        .profile-name {
+            font-size: 24px;
+            font-weight: 600;
+            color: #333333;
+            margin-bottom: 8px;
+        }
+
+        .profile-email {
+            font-size: 16px;
+            color: #666666;
+            margin-bottom: 18px;
+        }
+
+        .edit-profile-btn {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #5b9fd8 0%, #4a8bc2 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(91, 159, 216, 0.3);
+        }
+
+        .edit-profile-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(91, 159, 216, 0.4);
+        }
+
+        .menu-list {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .menu-item {
+            background: #ffffff;
+            padding: 20px 25px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .menu-item:hover {
+            background: #f8f8f8;
+            transform: translateX(8px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .menu-icon {
+            font-size: 26px;
+            width: 30px;
+            text-align: center;
+        }
+
+        .menu-text {
+            font-size: 16px;
+            font-weight: 500;
+            color: #333333;
+            flex: 1;
+        }
+
+        .menu-arrow {
+            font-size: 20px;
+            color: #999999;
+        }
+
+        /* Tablet view */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px;
+                max-width: 700px;
+            }
+
+            .header-title {
+                font-size: 28px;
+            }
+
+            .profile-avatar {
+                width: 80px;
+                height: 80px;
+                font-size: 40px;
+            }
+
+            .profile-name {
+                font-size: 20px;
+            }
+        }
+
+        /* Mobile view */
+        @media (max-width: 600px) {
+            body {
+                padding: 20px;
+            }
+
+            .container {
+                width: 100%;
+                max-width: 360px;
+                padding: 25px;
+            }
+
+            .header {
+                margin-bottom: 25px;
+            }
+
+            .back-btn,
+            .settings-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+
+            .back-btn {
+                border-radius: 10px;
+            }
+
+            .settings-btn {
+                font-size: 20px;
+            }
+
+            .header-title {
+                font-size: 18px;
+            }
+
+            .profile-card {
+                padding: 25px;
+                border-radius: 15px;
+                margin-bottom: 25px;
+                gap: 20px;
+            }
+
+            .profile-avatar {
+                width: 70px;
+                height: 70px;
+                font-size: 40px;
+            }
+
+            .profile-name {
+                font-size: 16px;
+                margin-bottom: 4px;
+            }
+
+            .profile-email {
+                font-size: 13px;
+                margin-bottom: 12px;
+            }
+
+            .edit-profile-btn {
+                padding: 8px 20px;
+                border-radius: 8px;
+                font-size: 13px;
+            }
+
+            .menu-list {
+                gap: 2px;
+            }
+
+            .menu-item {
+                padding: 16px 18px;
+                border-radius: 12px;
+                gap: 15px;
+            }
+
+            .menu-icon {
+                font-size: 20px;
+                width: 24px;
+            }
+
+            .menu-text {
+                font-size: 14px;
+            }
+
+            .menu-arrow {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <button class="back-btn" onclick="goBack()">←</button>
+            <div class="header-title">My Profile</div>
+            <button class="settings-btn" onclick="openSettings()">⚙️</button>
+        </div>
+
+        <div class="profile-card">
+            <div class="profile-avatar">👩</div>
+            <div class="profile-info">
+                <div class="profile-name">Name</div>
+                <div class="profile-email">Email</div>
+                <button class="edit-profile-btn" onclick="editProfile()">Edit Profile</button>
+            </div>
+        </div>
+
+        <div class="menu-list">
+            <div class="menu-item" onclick="navigate('favourites')">
+                <div class="menu-icon">❤️</div>
+                <div class="menu-text">Favourites</div>
+                <div class="menu-arrow">›</div>
+            </div>
+
+            <div class="menu-item" onclick="navigate('downloads')">
+                <div class="menu-icon">📥</div>
+                <div class="menu-text">Downloads</div>
+                <div class="menu-arrow">›</div>
+            </div>
+
+            <div class="menu-item" onclick="navigate('languages')">
+                <div class="menu-icon">🌐</div>
+                <div class="menu-text">Languages</div>
+                <div class="menu-arrow">›</div>
+            </div>
+
+            <div class="menu-item" onclick="navigate('subscription')">
+                <div class="menu-icon">👤</div>
+                <div class="menu-text">Subscription</div>
+                <div class="menu-arrow">›</div>
+            </div>
+
+            <div class="menu-item" onclick="navigate('notifications')">
+                <div class="menu-icon">🔔</div>
+                <div class="menu-text">Notifications</div>
+                <div class="menu-arrow">›</div>
+            </div>
+
+            <div class="menu-item" onclick="navigate('privacy')">
+                <div class="menu-icon">🔒</div>
+                <div class="menu-text">Privacy & Security</div>
+                <div class="menu-arrow">›</div>
+            </div>
+
+            <div class="menu-item" onclick="navigate('help')">
+                <div class="menu-icon">❓</div>
+                <div class="menu-text">Help & Support</div>
+                <div class="menu-arrow">›</div>
+            </div>
+
+            <div class="menu-item" onclick="navigate('about')">
+                <div class="menu-icon">ℹ️</div>
+                <div class="menu-text">About</div>
+                <div class="menu-arrow">›</div>
+            </div>
+
+            <div class="menu-item" onclick="logout()" style="margin-top: 10px;">
+                <div class="menu-icon">🚪</div>
+                <div class="menu-text" style="color: #ef5350;">Logout</div>
+                <div class="menu-arrow">›</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function goBack() {
+            console.log('Going back...');
+            window.location.href = 'community';
+        }
+
+        function openSettings() {
+            console.log('Opening settings...');
+            window.location.href = 'setting';
+        }
+
+        function editProfile() {
+            console.log('Edit profile...');
+            alert('Edit your profile information');
+        }
+
+        function navigate(section) {
+            console.log('Navigate to:', section);
+            
+            if (section === 'downloads') {
+                alert('Downloads section - View and manage your downloaded reports and data');
+            } else {
+                alert(`Navigate to ${section}`);
+            }
+        }
+
+        function logout() {
+            const confirm = window.confirm('Are you sure you want to logout?');
+            if (confirm) {
+                alert('Logging out...');
+                // Add logout logic here
+                // window.location.href = 'login.html';
+            }
+        }
+
+        // Add fade-in animation on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.querySelector('.container');
+            container.style.opacity = '0';
+            container.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                container.style.transition = 'all 0.6s ease';
+                container.style.opacity = '1';
+                container.style.transform = 'translateY(0)';
+            }, 100);
+
+            // Stagger animation for menu items
+            const menuItems = document.querySelectorAll('.menu-item');
+            menuItems.forEach((item, index) => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateX(-20px)';
+                
+                setTimeout(() => {
+                    item.style.transition = 'all 0.4s ease';
+                    item.style.opacity = '1';
+                    item.style.transform = 'translateX(0)';
+                }, 300 + (index * 50));
+            });
+        });
+    </script>
+</body>
+</html>

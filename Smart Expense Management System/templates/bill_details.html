@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEMS - Bill Details</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: linear-gradient(to bottom, #f8f8ff 0%, #f0f0f8 100%);
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 40px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #333333;
+            margin-bottom: 35px;
+            text-align: center;
+        }
+
+        .content-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .image-section {
+            position: sticky;
+            top: 40px;
+        }
+
+        .image-preview {
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 60px;
+            text-align: center;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-icon {
+            font-size: 80px;
+            color: #d0d0d0;
+        }
+
+        .form-section {
+            width: 100%;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            font-size: 15px;
+            color: #333333;
+            font-weight: 500;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .form-input,
+        .form-select {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 8px;
+            background: #e8e8e8;
+            font-size: 15px;
+            color: #666666;
+            outline: none;
+            font-family: inherit;
+            transition: background 0.2s ease;
+        }
+
+        .form-input:focus,
+        .form-select:focus {
+            background: #e0e0e0;
+        }
+
+        .form-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23666' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            cursor: pointer;
+        }
+
+        .save-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #5b9fd8 0%, #4a8bc2 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            box-shadow: 0 4px 12px rgba(91, 159, 216, 0.3);
+        }
+
+        .save-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(91, 159, 216, 0.4);
+        }
+
+        .save-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Tablet and smaller laptops */
+        @media (max-width: 1024px) {
+            .container {
+                max-width: 700px;
+            }
+
+            .content-wrapper {
+                gap: 30px;
+            }
+
+            .image-preview {
+                min-height: 350px;
+                padding: 50px;
+            }
+        }
+
+        /* Mobile and small tablets */
+        @media (max-width: 768px) {
+            .container {
+                max-width: 600px;
+                padding: 30px;
+            }
+
+            .content-wrapper {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .image-section {
+                position: static;
+            }
+
+            .image-preview {
+                min-height: 250px;
+                padding: 40px;
+            }
+
+            .image-icon {
+                font-size: 60px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+                margin-bottom: 25px;
+            }
+        }
+
+        /* Mobile phones */
+        @media (max-width: 480px) {
+            body {
+                padding: 20px;
+            }
+
+            .container {
+                padding: 25px;
+            }
+
+            .header h1 {
+                font-size: 20px;
+            }
+
+            .image-preview {
+                padding: 30px;
+                min-height: 180px;
+            }
+
+            .form-input,
+            .form-select {
+                padding: 14px;
+                font-size: 14px;
+            }
+
+            .save-btn {
+                padding: 14px;
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Bill Details</h1>
+        </div>
+
+        <div class="content-wrapper">
+            <div class="image-section">
+                <div class="image-preview">
+                    <div class="image-icon">🖼️</div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <form method="POST" action="/update_transaction/{{ transaction.id }}">
+                    <div class="form-group">
+                        <label class="form-label">Store Name</label>
+                        <input type="text"
+                               name="storeName"
+                               id="storeName"
+                               class="form-input"
+                        value="{{ transaction.description }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Date</label>
+                        <input type="date"
+                               name="date"
+                               id="date"
+                               class="form-input"
+                               id="date"
+                        value="{{ transaction.date.strftime('%Y-%m-%d') if transaction.date else '' }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Total Amount</label>
+                        <input type="number"
+                               name="totalAmount"
+                               class="form-input"
+                               id="totalAmount"
+                               value="{{ transaction.amount }}"
+                               step="0.01" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Category Dropdown</label>
+                        <select class="form-select" id="category" name="category" required>
+                            <option value="">Select Category</option>
+                            <option value="Food" {{ 'selected' if transaction.category == 'Food' else '' }}>Food</option>
+                            <option value="Transport" {{ 'selected' if transaction.category == 'Transport' else '' }}>Transport</option>
+                            <option value="Health" {{ 'selected' if transaction.category == 'Health' else '' }}>Health</option>
+                            <option value="Bills" {{ 'selected' if transaction.category == 'Bills' else '' }}>Bills</option>
+                            <option value="Shopping" {{ 'selected' if transaction.category == 'Shopping' else '' }}>Shopping</option>
+                            <option value="Others" {{ 'selected' if transaction.category == 'Others' else '' }}>Others</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="save-btn">Save Bill</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            const formData = {
+                storeName: document.getElementById('storeName').value,
+                date: document.getElementById('date').value,
+                totalAmount: document.getElementById('totalAmount').value,
+                category: document.getElementById('category').value
+            };
+            
+            console.log('Bill Data:', formData);
+            
+            // Add animation effect
+            const btn = document.querySelector('.save-btn');
+            btn.style.transform = 'scale(0.95)';
+            
+            setTimeout(() => {
+                btn.style.transform = 'scale(1)';
+                alert('Bill saved successfully! Redirecting to Transaction History...');
+                
+                // Redirect to Transaction History page
+                setTimeout(() => {
+                    window.location.href = 'transaction_history';
+                }, 100);
+            }, 100);
+        }
+
+        // Add fade-in animation on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.querySelector('.container');
+            container.style.opacity = '0';
+            container.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                container.style.transition = 'all 0.6s ease';
+                container.style.opacity = '1';
+                container.style.transform = 'translateY(0)';
+            }, 100);
+
+            // Set today's date as default
+            const dateInput = document.getElementById('date');
+            const today = new Date().toISOString().split('T')[0];
+           
+            // Check if bill data was uploaded (in real app, this would come from file upload)
+            // For now, we'll check if there's any data passed from previous page
+            // You can implement file OCR/parsing here to auto-fill the form
+            
+            // Example: Auto-fill from uploaded receipt (placeholder)
+            // In a real app, you'd use OCR API to extract data from the uploaded image
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('autoFill') === 'true') {
+                // These values would come from OCR/image processing
+                document.getElementById('storeName').value = 'Sample Store';
+                document.getElementById('totalAmount').value = '1500';
+                document.getElementById('category').value = 'food';
+            }
+        });
+    </script>
+</body>
+</html>

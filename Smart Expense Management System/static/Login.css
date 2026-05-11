@@ -1,0 +1,158 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+/* MAIN CARD */
+.login-card {
+  width: 100%;
+  max-width: 480px;
+  background: #f9faff;
+  border-radius: 20px;
+  border: 1px solid #e3e6f0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  padding: 60px 50px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 28px;
+  color: #333;
+  margin-bottom: 50px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+input {
+  width: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid #dcdfe8;
+  font-size: 16px;
+  outline: none;
+  background: #ffffff;
+}
+
+input::placeholder {
+  color: #9aa0b3;
+}
+
+input:focus {
+  border-color: #3b82f6;
+}
+
+.forgot-password {
+  text-align: right;
+  margin-top: 10px;
+}
+
+.forgot-password a {
+  font-size: 14px;
+  color: #3b82f6;
+  text-decoration: none;
+}
+
+.forgot-password a:hover {
+  text-decoration: underline;
+}
+
+.btn {
+  width: 100%;
+  padding: 16px;
+  margin-top: 35px;
+  border: none;
+  border-radius: 14px;
+  background: #3b82f6;
+  color: #ffffff;
+  font-size: 17px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background: #2563eb;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.signup-text {
+  text-align: center;
+  margin-top: 45px;
+  font-size: 15px;
+  color: #555;
+}
+
+.signup-text a {
+  color: #3b82f6;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.signup-text a:hover {
+  text-decoration: underline;
+}
+
+/* Tablet and Mobile responsive */
+@media (max-width: 600px) {
+  body {
+    padding: 20px;
+  }
+
+  .login-card {
+    max-width: 360px;
+    padding: 40px 30px;
+    border-radius: 14px;
+  }
+
+  h1 {
+    font-size: 18px;
+    margin-bottom: 45px;
+  }
+
+  .form-group {
+    margin-bottom: 16px;
+  }
+
+  input {
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 14px;
+  }
+
+  .forgot-password {
+    margin-top: 8px;
+  }
+
+  .forgot-password a {
+    font-size: 12px;
+  }
+
+  .btn {
+    padding: 13px;
+    margin-top: 28px;
+    border-radius: 12px;
+    font-size: 15px;
+  }
+
+  .signup-text {
+    margin-top: 40px;
+    font-size: 12px;
+  }
+}

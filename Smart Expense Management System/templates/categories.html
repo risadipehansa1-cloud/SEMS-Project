@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEMS - Categories</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            width: 900px;
+            max-width: 95vw;
+            background: linear-gradient(to bottom, #f8f8ff 0%, #f0f0f8 100%);
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 40px 50px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #333333;
+            margin-bottom: 35px;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .category-card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 30px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            aspect-ratio: 1;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .category-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+
+        .category-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333333;
+        }
+
+        .next-btn-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 30px;
+        }
+
+        .next-btn {
+            padding: 14px 40px;
+            background: linear-gradient(135deg, #5b9fd8 0%, #4a8bc2 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(91, 159, 216, 0.3);
+        }
+
+        .next-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(91, 159, 216, 0.4);
+        }
+
+        .next-btn:active {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                width: 100%;
+                padding: 30px 25px;
+            }
+
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .category-icon {
+                font-size: 45px;
+            }
+
+            .category-name {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Categories</h1>
+        </div>
+
+        <div class="categories-grid">
+            <div class="category-card" onclick="selectCategory('food')">
+                <div class="category-icon">🍔</div>
+                <div class="category-name">Food</div>
+            </div>
+
+            <div class="category-card" onclick="selectCategory('health')">
+                <div class="category-icon">💊</div>
+                <div class="category-name">Health</div>
+            </div>
+
+            <div class="category-card" onclick="selectCategory('transport')">
+                <div class="category-icon">🚌</div>
+                <div class="category-name">Transport</div>
+            </div>
+
+            <div class="category-card" onclick="selectCategory('shopping')">
+                <div class="category-icon">🛒</div>
+                <div class="category-name">Shopping</div>
+            </div>
+
+            <div class="category-card" onclick="selectCategory('bills')">
+                <div class="category-icon">📄</div>
+                <div class="category-name">Bills</div>
+            </div>
+
+            <div class="category-card" onclick="selectCategory('others')">
+                <div class="category-icon">📊</div>
+                <div class="category-name">Others</div>
+            </div>
+        </div>
+
+        <div class="next-btn-container">
+            <button class="next-btn" onclick="goToSummary()">Next</button>
+        </div>
+    </div>
+
+    <script>
+        function selectCategory(category) {
+            console.log('Selected category:', category);
+            
+            // Add animation effect
+            const card = event.target.closest('.category-card');
+            card.style.transform = 'scale(0.95)';
+            
+            setTimeout(() => {
+                card.style.transform = 'scale(1)';
+            }, 150);
+            
+            // Add your navigation logic here
+            setTimeout(() => {
+                alert(`You selected: ${category}`);
+            }, 200);
+        }
+
+        function goToSummary() {
+            console.log('Next button clicked - Going to Monthly Summary');
+            // Redirect to Monthly Summary page
+            window.location.href = '/summary';
+        }
+
+        // Add fade-in animation on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.querySelector('.container');
+            container.style.opacity = '0';
+            container.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                container.style.transition = 'all 0.6s ease';
+                container.style.opacity = '1';
+                container.style.transform = 'translateY(0)';
+            }, 100);
+
+            // Stagger animation for category cards
+            const cards = document.querySelectorAll('.category-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'all 0.4s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 300 + (index * 50));
+            });
+        });
+    </script>
+</body>
+</html>
